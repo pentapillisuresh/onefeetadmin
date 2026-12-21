@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{fontFamily:{sans:['DM Sans','sans-serif'],display:['Manrope','sans-serif']},colors:{ink:'#172333',muted:'#758397',navy:'#102338',mint:'#2db98f',canvas:'#f5f7fa'},boxShadow:{card:'0 12px 34px rgba(20,39,64,0.045)',float:'0 20px 70px rgba(18,40,65,.16)'}}},plugins:[]}

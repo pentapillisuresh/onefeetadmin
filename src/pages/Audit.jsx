@@ -1,0 +1,8 @@
+import React,{useState,useEffect,useCallback,useMemo} from 'react';
+import {Routes,Route,Navigate,useNavigate,useParams,useLocation,NavLink} from 'react-router-dom';
+import {LayoutDashboard,Building2,MapPinned,Grid3X3,UsersRound,MessageSquareText,CalendarDays,BookmarkCheck,Layers3,FileStack,ChartNoAxesCombined,History,Bell,Settings2,Search,Menu,ChevronRight,ChevronDown,Plus,LogOut,ShieldCheck,ArrowUpRight,ArrowLeft,RefreshCcw,CheckCircle2,Clock3,XCircle,MoreHorizontal,Eye,Send,UploadCloud,Download,Filter,LoaderCircle,AlertTriangle,FileText,Map,Check,Edit3,X,LockKeyhole,Mail,UserRound,BriefcaseBusiness,SquareArrowOutUpRight} from 'lucide-react';
+import api,{message,downloadFile} from '../api.js';
+import {toast} from 'sonner';
+import {io} from 'socket.io-client';
+import {Status,Button,Field,Empty,ErrorBox,Loading,Modal,useFetch,act,Header,Stat,Table,SearchField,money,num,displayDate,human,isAdmin} from '../components/ui.jsx';
+export default function Audit(){const q=useFetch('/manage/audit-logs');return <><Header title="Audit trail" subtitle="Historical changes to ventures, plots, companies, layouts and bookings." action={<Button variant="outline" onClick={q.refresh}><RefreshCcw size={15}/> Refresh</Button>}/>{q.loading?<Loading/>:q.error?<ErrorBox error={q.error} retry={q.refresh}/>:<Table headers={['Action','Actor','Entity','Entity ID','Time']} rows={(q.data?.data||[]).map(a=><tr key={a.id}><td className="td font-semibold">{human(a.action)}</td><td className="td">{a.actor_name||`User #${a.actor_id}`}</td><td className="td">{human(a.entity_type)}</td><td className="td">{a.entity_id}</td><td className="td">{displayDate(a.created_at)}</td></tr>)} empty="No audit events yet"/>}</>}
